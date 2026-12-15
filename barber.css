@@ -1,0 +1,14 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./components/ui";
+@source "./barber.tsx";
+@theme {
+  --color-background: #1c201c;
+  --color-foreground: #faf9f6;
+  --color-muted-foreground: #cccfc8;
+  --color-border: #484d46;
+}
+.stream-paused [aria-hidden] .absolute { animation-play-state: paused !important; }
+#studio-hero img { height: 100%; }
+

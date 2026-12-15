@@ -1,0 +1,14 @@
+node_modules/
+/dist/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Proposals and pitch previews
+*.pdf
+/Aestage-page1.png
+/Pitch-page-two.png
+/Why-choose-us.png
