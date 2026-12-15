@@ -6,9 +6,14 @@
   const posts = [...document.querySelectorAll(".archive-post")];
 
   async function showArchiveIntro() {
+    const navigation = performance.getEntriesByType('navigation')[0]?.type;
     if (location.hash.startsWith('#post-') || matchMedia('(prefers-reduced-motion: reduce)').matches ||
-        performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+        navigation === 'back_forward') return;
 
+    if (navigation === 'reload') {
+      history.scrollRestoration = 'manual';
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
     const intro = document.createElement('div');
     intro.className = 'orbit archive-intro';
     intro.setAttribute('aria-hidden', 'true');
@@ -30,9 +35,24 @@
       new Promise(resolve => setTimeout(resolve, 1800))
     ]);
     intro.classList.add('ready');
-    intro.onanimationend = event => {
-      if (event.target === intro) intro.remove();
-    };
+    const frames = [...intro.querySelectorAll('.hero-frame')];
+    await frames[0].getAnimations()[0]?.finished;
+    const targets = covers.map(post => post.querySelector('.archive-cover').getBoundingClientRect());
+    const origins = frames.map(frame => frame.getBoundingClientRect());
+    intro.classList.add('landing');
+    const drops = frames.map((frame, i) => {
+      const from = origins[i];
+      const to = targets[i];
+      const x = to.left + to.width / 2 - from.left - from.width / 2;
+      const y = to.top + to.height / 2 - from.top - from.height / 2;
+      return frame.animate({
+        transform: `translate(${x}px, ${y}px) rotate(0deg)`,
+        width: `${to.width}px`, height: `${to.height}px`
+      }, { duration: 900, easing: 'cubic-bezier(.55,0,.2,1)', fill: 'forwards' }).finished;
+    });
+    await Promise.allSettled(drops);
+    intro.remove();
+    if (navigation === 'reload') history.scrollRestoration = 'auto';
   }
 
   function filterArchive() {

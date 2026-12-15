@@ -7,27 +7,206 @@
   <meta name="description" content="Cuts, barrel twists and color work at Aestage Barber Studio in Baluwatar, Kathmandu. Book by phone at +977 1 450 5444.">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="assets/stream/hero.css">
-  <script defer src="assets/stream/hero.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <style>
+    .masthead, #studio-hero { background: #edf5fc; color: #090909; }
+    .masthead { position: relative; border: 0; }
+    .masthead-inner { display: flex; justify-content: space-between; width: 90%; height: 76px; padding: 0; }
+    .masthead .wordmark { font-size: clamp(18px, 1.55vw, 32px); }
+    .book { background: #090909; color: white; border-radius: 40px; font-size: 13px; }
+    .book { display: flex; align-items: center; gap: 12px; padding: 5px 5px 5px 18px; }
+    .book span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #f5c542; color: black; font-size: 18px; }
+    .book:hover span { transform: rotate(45deg); }
+    #studio-hero { position: relative; height: calc(100svh - 76px); min-height: 410px; padding: 0; text-align: left; }
+    .studio-note { position: absolute; top: 4%; left: 5%; font-size: clamp(14px, 1.2vw, 24px); line-height: 1.25; letter-spacing: -.035em; }
+    .studio-place { position: absolute; bottom: 42%; right: 5%; font-size: clamp(12px, 1.2vw, 24px); }
+    #studio-hero h1 { position: absolute; bottom: 5%; left: 50%; translate: -50% 0; margin: 0; font: 650 min(23.5vw, 39svh)/1 Geist, sans-serif; letter-spacing: -.065em; white-space: nowrap; }
+    #studio-hero sup { font-size: .19em; vertical-align: top; line-height: 2; letter-spacing: 0; }
+    .shots { position: absolute; left: 50%; top: 49%; transform: translate(-50%, -50%); width: min(25vw, 47svh); aspect-ratio: 1; }
+    .shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 2.5%; box-shadow: 0 8px 28px #12273930; }
+    .shots img:nth-last-of-type(2) { transform: translate(-13%, -5%) rotate(-9deg); }
+    .shots img:nth-last-of-type(3) { transform: translate(13%, -6%) rotate(9deg); }
+    .shots img:nth-last-of-type(4) { transform: translate(4%, -10%) rotate(4deg); }
+    #studio-hero .shots::after { content: none; }
+    #studio-hero .next { position: absolute; z-index: 1; inset: 0; width: 100%; background: transparent; border: 0; cursor: grab; touch-action: pan-y pinch-zoom; user-select: none; }
+    .next:active { cursor: grabbing; }
+    :root { --surface: #edf5fc; --panel: #dfeaf4; --ease: cubic-bezier(.22, 1, .36, 1); scroll-padding-top: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      .book span, .studio-faq summary::after { transition: transform .45s var(--ease); }
+      .studio-faq details[open] summary::after { content: '+'; transform: rotate(45deg); }
+      .studio-faq details { interpolate-size: allow-keywords; }
+      .studio-faq details::details-content { height: 0; overflow: clip; transition: height .45s var(--ease), content-visibility .45s allow-discrete; }
+      .studio-faq details[open]::details-content { height: auto; }
+      .shots.ready img { transition: transform .5s var(--ease); }
+      .shots.ready img.moving { transition: none; }
+      @supports (animation-timeline: view()) {
+        :is(.studio-intro, .studio-work > a, .visit-inner > *, .studio-faq > *, .footer) {
+          animation-range: entry 0% entry 65%; animation-timing-function: var(--ease);
+        }
+      }
+    }
+    .splash { position: absolute; inset: 0 5%; display: flex; align-items: center; justify-content: space-between; font-size: clamp(14px, 1.7vw, 30px); letter-spacing: -.045em; }
+    .splash small { position: absolute; bottom: 6%; width: 100%; text-align: center; font-size: 12px; letter-spacing: 0; }
+    .splash[hidden], .next[hidden] { display: none; }
+    .opening .masthead-inner, .opening #studio-hero > * { visibility: hidden; }
+    @media (max-width: 700px) {
+      #studio-hero { height: calc(100svh - 76px); }
+      .shots { width: min(60vw, 38svh); }
+      .studio-place { bottom: 22%; }
+      .splash { align-items: start; padding-top: 4svh; }
+      #studio-hero h1 { font-size: 22vw; }
+    }
+  </style>
+  <script>
+    if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('opening');
+      // Show the static hero if the CDN stalls.
+      setTimeout(() => document.documentElement.classList.remove('opening'), 1800);
+    }
+  </script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="shell masthead-inner">
-      <nav aria-label="Services">
-        <a href="index.html#clothing">Clothing</a>
-        <a href="barber.html" aria-current="page">Barber Studio</a>
-      </nav>
       <a href="index.html" class="wordmark" aria-label="Aestage home">Aestage</a>
-      <div class="actions"><a href="https://www.instagram.com/aestagebarber.np/">Instagram ↗</a><a href="tel:+97714505444">Call to book</a></div>
+      <a class="book" href="tel:+97714505444">Call to book <span aria-hidden="true">↗</span></a>
     </div>
   </header>
   <main id="main" class="studio">
     <div id="studio-hero">
-        <p class="eyebrow">Baluwatar, Kathmandu</p>
-        <h1>Barber Studio</h1>
+      <div class="splash" hidden><span>Aestage</span><span>Barber Studio</span><small>Baluwatar, Kathmandu</small></div>
+      <p class="studio-note"><strong>Barber Studio</strong><br>Cuts, barrel twists and color.<br>10:00 AM – 7:00 PM</p>
+      <p class="studio-place">Baluwatar, Kathmandu</p>
+      <h1 aria-label="Aestage Barber Studio">Aestage<sup>✳</sup></h1>
+      <div class="shots">
+        <button class="next" type="button" aria-label="Next studio photo. Swipe or use the left and right arrow keys" hidden></button>
+      </div>
     </div>
-    <div class="shell studio-intro">
+    <script>
+      // Replace these file paths to change the gallery. Phones use the first four.
+      const photos = [
+        'assets/barber-chair.webp', 'assets/barber-fade.webp',
+        'assets/barber-twists.webp', 'assets/barber-color.webp',
+        'assets/unsplash-1503951914875-452162b0f3f1.webp',
+        'assets/unsplash-1585747860715-2ba37e788b70.webp',
+        'assets/unsplash-1621605815971-fbc98d665033.webp',
+        'assets/unsplash-1599351431202-1e0f0137899a.webp'
+      ];
+      const gallery = document.querySelector('.shots');
+      const next = gallery.querySelector('button');
+      const splash = document.querySelector('.splash');
+      const mobile = matchMedia('(max-width: 700px)');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      let intro, swap;
+
+      function renderPhotos() {
+        intro?.progress(1);
+        swap?.progress(1);
+        gallery.querySelectorAll('img').forEach(image => image.remove());
+        for (const src of photos.slice(0, mobile.matches ? 4 : photos.length)) {
+          const image = new Image();
+          image.alt = '';
+          image.src = src;
+          gallery.prepend(image);
+        }
+      }
+      renderPhotos();
+      mobile.addEventListener('change', renderPhotos);
+      reduced.addEventListener('change', () => {
+        intro?.progress(1);
+        swap?.progress(1);
+      });
+
+      // Keep vertical swipes native. Capture horizontal drags even outside the stack.
+      let drag;
+      function changePhoto(direction) {
+        if (swap?.isActive() || drag) return;
+        const front = gallery.querySelector('img:last-of-type');
+        const reorder = () => {
+          if (direction < 0) gallery.prepend(front);
+          if (direction > 0) next.before(gallery.firstElementChild);
+        };
+        const reset = () => {
+          front.style.removeProperty('transform');
+          front.classList.remove('moving');
+        };
+        if (!window.gsap || reduced.matches) {
+          reorder();
+          reset();
+          return;
+        }
+        front.classList.add('moving');
+        swap = gsap.timeline({ onComplete: reset });
+        if (direction) {
+          swap.to(front, { x: direction * gallery.offsetWidth * 1.12, rotation: direction * 14, duration: .23, ease: 'power2.out' })
+            .call(reorder);
+        }
+        swap.to(front, { x: direction > 0 ? -gallery.offsetWidth * .13 : 0,
+          y: direction > 0 ? -gallery.offsetWidth * .05 : 0,
+          rotation: direction > 0 ? -9 : 0, duration: .42, ease: 'power3.out', clearProps: 'transform' });
+      }
+      next.addEventListener('pointerdown', event => {
+        if (!event.isPrimary || event.button !== 0 || swap?.isActive()) return;
+        next.setPointerCapture(event.pointerId);
+        drag = { id: event.pointerId, start: event.clientX, front: gallery.querySelector('img:last-of-type') };
+      });
+      next.addEventListener('pointermove', event => {
+        if (drag?.id !== event.pointerId || reduced.matches || !window.gsap) return;
+        const width = gallery.offsetWidth;
+        const x = gsap.utils.clamp(-width, width, event.clientX - drag.start);
+        drag.front.classList.add('moving');
+        gsap.set(drag.front, { x, rotation: 12 * x / width });
+      });
+      function release(event) {
+        if (drag?.id !== event.pointerId) return;
+        const distance = event.clientX - drag.start;
+        drag = null;
+        changePhoto(event.type === 'pointerup' && Math.abs(distance) > gallery.offsetWidth * .16 ? Math.sign(distance) : 0);
+      }
+      next.addEventListener('pointerup', release);
+      next.addEventListener('lostpointercapture', release);
+      next.addEventListener('click', event => {
+        if (event.detail === 0) changePhoto(-1);
+      });
+      next.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          changePhoto(event.key === 'ArrowLeft' ? -1 : 1);
+        }
+      });
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const play = document.documentElement.classList.contains('opening');
+        document.documentElement.classList.remove('opening');
+        next.hidden = false;
+        if (!play || reduced.matches || !window.gsap) {
+          gallery.classList.add('ready');
+          return;
+        }
+        splash.hidden = false;
+        const cards = [...gallery.querySelectorAll('img')];
+        const size = Math.min(innerWidth * .14, innerHeight * .115) / gallery.offsetWidth;
+        // Four pairs unfold into a vertical strip, then spring into the full-size fan.
+        const strip = cards.map((card, i) => (1.5 - i % 4) * size * gallery.offsetWidth * 1.05);
+        const fan = cards.map(card => new DOMMatrix(getComputedStyle(card).transform === 'none' ? undefined : getComputedStyle(card).transform));
+        intro = gsap.timeline({ onComplete: () => {
+          splash.hidden = true;
+          gallery.classList.add('ready');
+        } });
+        intro.from('.splash', { autoAlpha: 0, duration: .45 }, 0)
+          .fromTo(cards, { scale: 0, rotation: 0, x: 0, y: 0 },
+            { scale: size, duration: .65, stagger: .09, ease: 'back.out(1.4)' }, 0)
+          .to(cards, { y: i => strip[i], duration: .65, ease: 'power4.inOut' }, 1.65)
+          .to('.splash', { autoAlpha: 0, duration: .35 }, 2.45)
+          .to(cards, { scale: 1, x: i => fan[i].e, y: i => fan[i].f,
+            rotation: i => Math.atan2(fan[i].b, fan[i].a) * 180 / Math.PI, clearProps: 'transform', duration: .85, stagger: .035, ease: 'power4.inOut' }, 2.52)
+          .from('#studio-hero h1', { yPercent: 130, duration: .8, ease: 'power4.out' }, 3.05)
+          .from('.masthead-inner, .studio-note, .studio-place, .next', { autoAlpha: 0, y: 14, duration: .5, stagger: .07 }, 3.3);
+      });
+    </script>
+    <div class="shell studio-intro" id="work">
       <h2>Studio work</h2>
       <div class="booking">
         <p>10:00 AM – 7:00 PM · Phone bookings only</p>
