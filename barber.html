@@ -194,7 +194,7 @@
         intro = gsap.timeline({ onComplete: () => {
           splash.hidden = true;
           gallery.classList.add('ready');
-        } }).timeScale(1.8);
+        } }).timeScale(1.6);
         intro.from('.splash', { autoAlpha: 0, duration: .45 }, 0)
           .fromTo(cards, { scale: 0, rotation: 0, x: 0, y: 0 },
             { scale: size, duration: .5, stagger: .05, ease: 'back.out(1.4)' }, 0)
