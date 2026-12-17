@@ -194,16 +194,16 @@
         intro = gsap.timeline({ onComplete: () => {
           splash.hidden = true;
           gallery.classList.add('ready');
-        } });
+        } }).timeScale(1.8);
         intro.from('.splash', { autoAlpha: 0, duration: .45 }, 0)
           .fromTo(cards, { scale: 0, rotation: 0, x: 0, y: 0 },
-            { scale: size, duration: .65, stagger: .09, ease: 'back.out(1.4)' }, 0)
-          .to(cards, { y: i => strip[i], duration: .65, ease: 'power4.inOut' }, 1.65)
-          .to('.splash', { autoAlpha: 0, duration: .35 }, 2.45)
+            { scale: size, duration: .5, stagger: .05, ease: 'back.out(1.4)' }, 0)
+          .to(cards, { y: i => strip[i], duration: .65, ease: 'power4.inOut' }, 1)
+          .to('.splash', { autoAlpha: 0, duration: .35 }, 1.8)
           .to(cards, { scale: 1, x: i => fan[i].e, y: i => fan[i].f,
-            rotation: i => Math.atan2(fan[i].b, fan[i].a) * 180 / Math.PI, clearProps: 'transform', duration: .85, stagger: .035, ease: 'power4.inOut' }, 2.52)
-          .from('#studio-hero h1', { yPercent: 130, duration: .8, ease: 'power4.out' }, 3.05)
-          .from('.masthead-inner, .studio-note, .studio-place, .next', { autoAlpha: 0, y: 14, duration: .5, stagger: .07 }, 3.3);
+            rotation: i => Math.atan2(fan[i].b, fan[i].a) * 180 / Math.PI, clearProps: 'transform', duration: .85, stagger: .035, ease: 'power4.inOut' }, 1.87)
+          .from('#studio-hero h1', { yPercent: 130, duration: .8, ease: 'power4.out' }, 2.4)
+          .from('.masthead-inner, .studio-note, .studio-place, .next', { autoAlpha: 0, y: 14, duration: .5, stagger: .07 }, 2.65);
       });
     </script>
     <div class="shell studio-intro" id="work">
